@@ -12,11 +12,18 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
-    "sourceMap": false
+    "sourceMap": false,
+    "paths": {
+      "@/*": ["./src/renderer/src/*"]
+    }
   },
   "files": [],
   "references": [
-    { "path": "./tsconfig.node.json" },
-    { "path": "./tsconfig.web.json" }
+    {
+      "path": "./tsconfig.node.json"
+    },
+    {
+      "path": "./tsconfig.web.json"
+    }
   ]
 }

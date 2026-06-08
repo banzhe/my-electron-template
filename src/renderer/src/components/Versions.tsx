@@ -1,14 +1,23 @@
 import { useState } from 'react'
+import { Badge } from '@/components/ui/badge'
 
 function Versions(): React.JSX.Element {
   const [versions] = useState(window.electron.process.versions)
 
+  const items = [
+    { label: 'Electron', value: versions.electron },
+    { label: 'Chromium', value: versions.chrome },
+    { label: 'Node', value: versions.node },
+  ] as const
+
   return (
-    <ul className="versions">
-      <li className="electron-version">Electron v{versions.electron}</li>
-      <li className="chrome-version">Chromium v{versions.chrome}</li>
-      <li className="node-version">Node v{versions.node}</li>
-    </ul>
+    <div className="flex flex-wrap gap-2">
+      {items.map(({ label, value }) => (
+        <Badge key={label} variant="outline">
+          {label} v{value}
+        </Badge>
+      ))}
+    </div>
   )
 }
 
